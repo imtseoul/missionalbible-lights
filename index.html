@@ -292,9 +292,8 @@ section:empty{display:none}
 #manager{padding-top:0;width:min(510px,96vw);height:min(760px,89dvh);overflow-y:auto;overscroll-behavior:contain}
 #manager .controls{position:sticky;top:0;background:white;z-index:1;padding-top:12px}
 #done{font-weight:600;min-width:44px;color:var(--accent)}
-#search{display:block;width:100%;min-height:44px;border:none;padding:10px 14px;background:#f3f5f8;border-radius:12px;color:var(--ink);font-family:inherit;font-size:16px;margin:10px 0}
-#manager .tabs{display:flex;justify-content:space-between;gap:5px}
-.tabs button{font-size:14px;color:var(--muted);padding:0 6px}
+#manager .tabs{display:flex;gap:4px;margin-top:6px}
+.tabs button{flex:1;min-height:44px;font-size:14px;color:var(--muted);padding:0 6px}
 .tabs button[aria-pressed=true]{font-weight:bold;color:var(--accent)}
 #manager h3{margin:22px 0 12px;font-size:14px;color:var(--muted)}
 .row{display:flex;align-items:center;gap:10px;min-height:66px;padding:5px 0}
@@ -520,7 +519,7 @@ main:has(#boot) #more{display:none}
 <dialog id="unfollow" aria-labelledby="unfollowTitle"><h2 id="unfollowTitle"></h2><button id="stopFollow">팔로우 취소</button><button id="stay">닫기</button></dialog>
 <dialog id="copyLink" aria-label="프로필 주소"><input aria-label="프로필 주소" readonly><button>닫기</button></dialog>
 
-<dialog id="manager" aria-labelledby="manageTitle"><div class="controls"><div class="line"><h2 id="manageTitle">팔로우 관리</h2><button id="done">완료</button></div><input id="search" type="search" placeholder="저자, 문헌, 언어 검색" aria-label="팔로우 검색"><div class="tabs"></div></div><div class="hint" id="followingHint" role="status"></div><div id="catalog"></div></dialog>
+<dialog id="manager" aria-labelledby="manageTitle"><div class="controls"><div class="line"><h2 id="manageTitle">팔로우 관리</h2><button id="done">완료</button></div><div class="tabs"></div></div><div class="hint" id="followingHint" role="status"></div><div id="catalog"></div></dialog>
 <dialog id="journal" aria-labelledby="journalTitle">
  <div class="journalTop"><div class="line"><h2 id="journalTitle">내 기록</h2><button id="closeJournal" aria-label="내 기록 닫기"></button></div>
  <div class="line chooser"><select id="reader" aria-label="이 기기의 사용자"></select><button id="newReader">사용자 추가</button></div>
@@ -690,7 +689,7 @@ function persist(){
 function dayNumber(d=new Date()){return Math.floor((d.getTime()+32400000)/86400000)}
 const profile=$("#profile")
 const manager=$('#manager'),randomKey='random',followKey=personal('galpi-follows-1')
-let following=false,scope='',chosenTab='찾기',follows=new Set([randomKey]),pendingPick=null
+let following=false,scope='',chosenTab='추천',follows=new Set([randomKey]),pendingPick=null
 try{
  const raw=JSON.parse(localStorage.getItem(followKey))
  if(Array.isArray(raw))follows=new Set(raw.filter(k=>typeof k==='string').map(channelKey))
@@ -711,7 +710,7 @@ function channelName(k){
  if(k===randomKey)return '랜덤 추천'
  return k[0]==='c'?groups[Number(k[1])][0]:k.slice(1)
 }
-function subscribed(i){return keys(i).some(k=>follows.has(k))}
+function subscribed(i){return discovered(i)&&keys(i).some(k=>follows.has(k))}
 function followText(yes,big){
  return (big?icon(yes?'friend':'request'):'')+(yes?'팔로잉'+icon('down'):'팔로우')
 }
@@ -721,14 +720,14 @@ function followBtn(k,big=false){
 }
 function row(k){
  const rand=k===randomKey
- const ids=index.get(k),i=ids?.[0],t=data[i]?.[0]
+ const ids=channelPosts(k),i=ids[0],t=data[i]?.[0]
  const name=channelName(k)
  const desc=rand?'홈에서 무작위 글도 추천':t===5?'<i>World English Bible</i>':isStudy(i)?'원문과 한국어 번역':k.startsWith('a')?source(i).category:k.startsWith('w')?(new Set(ids.map(id=>source(id).author)).size>1?source(i).category:source(i).author):'전체'
  const art=rand?'':cover(t,i)
  if(k.startsWith('w'))return `<div class="row"><div class="who workLabel">${art}<span>${name}<small>${desc}</small></span></div>${followBtn(k)}</div>`
  return `<div class="row"><button class="who" data-view="${k}">${art}<span>${name}<small>${desc}</small></span></button>${followBtn(k)}</div>`
 }
-const tabs=['찾기','저자','팔로잉']
+const tabs=['추천','저자','문헌','팔로잉']
 const studyKeys=['a헬라어 공부','a히브리어 공부','a영어 성경'].filter(k=>index.has(k))
 const refreshKey=personal('lights-refresh')
 let rounds=readStore(refreshKey,0)
@@ -743,33 +742,42 @@ function advance(){
 const switching=sessionStorageSafe()
 function sessionStorageSafe(){try{const was=sessionStorage.getItem('lights-switch')===current.id;sessionStorage.removeItem('lights-switch');return was}catch{return false}}
 if(!switching&&performance.getEntriesByType('navigation')[0]?.type==='reload'&&!location.hash&&!new URLSearchParams(location.search).has('post')&&readStore(personal('lights-speakers'),null))advance()
-function discovered(i){return subscribed(i)||known.has(source(i).author)}
+function discovered(i){
+ const author=source(i).author
+ return known.has(author)||follows.has('a'+author)
+}
+function channelPosts(k){
+ const ids=index.get(k)||[]
+ // Direct author links stay readable. Collections show only discovered authors.
+ return k.startsWith('a')?ids:ids.filter(discovered)
+}
+function listed(k){
+ if(k===randomKey||studyKeys.includes(k))return true
+ return index.get(k)?.some(discovered)??false
+}
 function listChannels(){
- const query=$('#search').value.trim().replace(/\s/g,'')
  const all=[...index.keys()]
- const filter=k=>channelName(k).replace(/\s/g,'').includes(query)||(k==='a영어 성경'&&'webworldenglishbible'.includes(query.toLowerCase()))
  const list=(name,arr)=>{
-  let matches=arr.filter(filter)
+  const matches=arr.filter(listed)
   return matches.length?'<h3>'+name+'</h3>'+matches.map(row).join(''):''
  }
  const ordered=all.slice().sort((a,b)=>channelName(a).localeCompare(channelName(b),'ko'))
  let html=''
  if(chosenTab==='팔로잉')html=list('팔로우 중',[...follows].filter(k=>k===randomKey||index.has(k)))
  else{
-  if(chosenTab==='찾기')html=list('성경 읽기',studyKeys)+list('발견',[randomKey])+list('분류',['c0','c1','c2'])
-  if(chosenTab==='저자'||chosenTab==='찾기')html+=list('저자와 인물',ordered.filter(k=>k.startsWith('a')&&!studyKeys.includes(k)&&(query||known.has(channelName(k))||follows.has(k))))
-  if(query&&chosenTab==='찾기')html+=list('문헌',ordered.filter(k=>k.startsWith('w')))
+  if(chosenTab==='추천')html=list('성경 읽기',studyKeys)+list('발견',[randomKey])+list('분류',['c0','c1','c2'])
+  if(chosenTab==='저자')html+=list('저자와 인물',ordered.filter(k=>k.startsWith('a')&&!studyKeys.includes(k)))
+  if(chosenTab==='문헌')html+=list('문헌',ordered.filter(k=>k.startsWith('w')))
  }
- $('#catalog').innerHTML=html||'<p class="hint">'+(query?'검색 결과가 없습니다.':'팔로우할 항목을 찾아보세요.')+'</p>'
+ $('#catalog').innerHTML=html||'<p class="hint">아직 팔로우한 계정이 없습니다.</p>'
  for(const b of manager.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab===chosenTab)
 }
 function manage(){
  cancelTap()
- chosenTab='찾기';$('#search').value=''
+ chosenTab='추천'
  manager.querySelector('.tabs').innerHTML=tabs.map(n=>'<button data-tab="'+n+'">'+n+'</button>').join('')
  listChannels();manager.showModal();manager.scrollTop=0
 }
-$('#search').oninput=()=>{listChannels();manager.scrollTop=0}
 $('#done').onclick=()=>manager.close()
 manager.addEventListener('click',e=>{
  const b=e.target.closest('button')
@@ -777,7 +785,7 @@ manager.addEventListener('click',e=>{
  if(b.dataset.tab){chosenTab=b.dataset.tab;listChannels();manager.scrollTop=0}
  const k=b.dataset.view
  if(k===randomKey){manager.close();applyFollow();surprise()}
- else if(k)showAuthor(index.get(k)[0],k)
+ else if(k&&listed(k))showAuthor(channelPosts(k)[0],k)
 })
 let dirty=false
 function toggleFollow(k,button){
@@ -800,7 +808,7 @@ function toggleFollow(k,button){
  if(k===randomKey&&homeState)homeState.modes=[]
  if(manager.open){
   $('#followingHint').textContent=yes?channelName(k)+' 추가됨':channelName(k)+' 팔로우 해제됨'
-  if(chosenTab==='팔로잉'&&!yes)listChannels()
+  if(!yes)listChannels()
  }
  if(journal.open){renderLog()}
  if(!keyNow&&!manager.open)applyFollow()
@@ -841,7 +849,7 @@ function insertNext(k){
  const anchor=[...feed.children].find(el=>el.getBoundingClientRect().bottom>Math.max(80,y+24))
  if(!anchor)return
  const existing=new Set([...feed.children].map(el=>+el.dataset.id))
- const pick=shuffled(index.get(k)).find(i=>!existing.has(i)&&!recent.slice(-12).includes(i))
+ const pick=shuffled(channelPosts(k)).find(i=>!existing.has(i)&&!recent.slice(-12).includes(i))
  if(pick===undefined)return
  anchor.insertAdjacentHTML('afterend',card(pick));anchor.nextElementSibling.classList.add('fresh')
  queue.push(pick);recent.push(pick);observeCards()
@@ -887,7 +895,7 @@ async function nextBatch(){
   batch=res.items.map(r=>r[0]).filter(i=>ready(i))
   return {batch,reset:res.reset,speakers:res.speakers}
  }catch{
-  const usable=[...savedRows.keys()].filter(i=>match(i)&&discovered(i))
+  const usable=[...savedRows.keys()].filter(match)
   batch=shuffled(usable.filter(i=>!queue.includes(i))).slice(0,6)
   if(!batch.length)throw new Error('offline')
   if(!turn&&usable.includes(todayPost))batch=[todayPost,...batch.filter(i=>i!==todayPost)].slice(0,6)
@@ -1001,8 +1009,8 @@ window.addEventListener('scroll',checkDay,{passive:true})
 setInterval(checkDay,60000)
 function match(i){
  if(lib)return true
- if(following)return scope?keys(i).includes(scope):subscribed(i)
- return !isStudy(i)||subscribed(i)
+ if(following)return subscribed(i)&&(!scope||keys(i).includes(scope))
+ return discovered(i)&&(!isStudy(i)||subscribed(i))
 }
 
 function card(i){
@@ -1396,7 +1404,7 @@ async function renderTimeline(count=8){
  disconnectCards()
  const ticket=++searchEpoch
  for(const button of tabsRow.querySelectorAll('[data-pane]'))button.setAttribute('aria-pressed',button.dataset.pane===pageTab)
- const ids=index.get(keyNow)
+ const ids=channelPosts(keyNow)
  const query=$('#query').value.trim().toLowerCase()
  let filter=null
  if(query){
@@ -1478,13 +1486,13 @@ async function append(animate=false){
   more.setAttribute('aria-busy','true')
   try{
    const result=await nextBatch()
-   if(token!==requestIndex||following||lib||keyNow)return
    if(result.speakers){
-    known=new Set(result.speakers)
-    refreshed=false
+    for(const author of result.speakers)known.add(author)
     try{localStorage.setItem(personal('lights-speakers'),JSON.stringify([...known]))}catch{}
     if(manager.open)listChannels()
    }
+   if(token!==requestIndex||following||lib||keyNow)return
+   if(result.speakers)refreshed=false
    if(result.reset)queue=[]
    clearRetry()
    offline=result.offline
@@ -1522,7 +1530,7 @@ function paintNav(){
  $('#home').setAttribute('aria-pressed',!lib&&!following)
  $('#library').setAttribute('aria-pressed',lib)
  $('#following').setAttribute('aria-pressed',following)
- const available=[...follows].filter(k=>index.has(k))
+ const available=[...follows].filter(k=>index.has(k)&&listed(k))
  if(!available.includes(scope))scope=''
  $('.bar').innerHTML=following?`<select id="scope" aria-label="팔로잉 선택"><option value="">모든 팔로잉</option>${available.map(k=>'<option value="'+k+'">'+channelName(k)+'</option>').join('')}</select><button class="manage">팔로우 관리</button>`:''
  if(following){
@@ -1551,7 +1559,7 @@ function render(skip){
   append()
  }
  $('#empty').hidden=(!lib&&!following)||!!feed.children.length
- $('#empty').innerHTML=lib?'글 아래의 하트를 누르면<br>여기에서 다시 읽을 수 있습니다.<br><button>홈으로</button>':'좋아하는 저자와 문헌을 골라 보세요.<br>헬라어, 히브리어, 영어로도 성경을 읽을 수 있습니다.<br><button>팔로우 찾기</button>'
+ $('#empty').innerHTML=lib?'글 아래의 하트를 누르면<br>여기에서 다시 읽을 수 있습니다.<br><button>홈으로</button>':'좋아하는 저자와 문헌을 골라 보세요.<br>헬라어, 히브리어, 영어로도 성경을 읽을 수 있습니다.<br><button>팔로우 관리</button>'
 }
 function switchTo(view){
  const home=!lib&&!following
@@ -1591,7 +1599,7 @@ function surprise(){
  if(following){scope='';switchTo('home')}
  if(lib)return
  const avoid=new Set([...recent.slice(-20),...[...feed.children].map(el=>+el.dataset.id)])
- const ids=data.map((_,i)=>i).filter(i=>match(i)&&discovered(i)&&!avoid.has(i))
+ const ids=data.map((_,i)=>i).filter(i=>match(i)&&!avoid.has(i))
  const id=shuffled(ids)[0]
  if(id===undefined)return
  cancelTap();window.scrollTo(0,0);resetHeader()
