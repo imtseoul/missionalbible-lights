@@ -11,15 +11,15 @@
 <link rel="manifest" href="./site.webmanifest?v=7">
 <title>lights</title>
 <meta name="description" content="성경과 신앙의 고전, 헬라어와 히브리어로 만나는 오늘의 말씀.">
-<link rel="canonical" href="https://imtseoul.github.io/missionalbible-lights/">
+<link rel="canonical" href="https://lights.missionalbible.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="lights">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="lights">
 <meta property="og:description" content="성경과 신앙의 고전, 헬라어와 히브리어로 만나는 오늘의 말씀.">
-<meta property="og:url" content="https://imtseoul.github.io/missionalbible-lights/">
-<meta property="og:image" content="https://imtseoul.github.io/missionalbible-lights/lights-share.png?v=5">
-<meta property="og:image:secure_url" content="https://imtseoul.github.io/missionalbible-lights/lights-share.png?v=5">
+<meta property="og:url" content="https://lights.missionalbible.org/">
+<meta property="og:image" content="https://lights.missionalbible.org/lights-share.png?v=5">
+<meta property="og:image:secure_url" content="https://lights.missionalbible.org/lights-share.png?v=5">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="lights">
 <meta name="twitter:description" content="성경과 신앙의 고전, 헬라어와 히브리어로 만나는 오늘의 말씀.">
-<meta name="twitter:image" content="https://imtseoul.github.io/missionalbible-lights/lights-share.png?v=5">
+<meta name="twitter:image" content="https://lights.missionalbible.org/lights-share.png?v=5">
 <meta name="twitter:image:alt" content="lights · 내 길을 비추는 글">
 <style>
 /* Lora Bold wordmark. Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic). SIL Open Font License 1.1. */
@@ -697,8 +697,8 @@ article+article::before{background:var(--rule);opacity:.67}
   <div id="activity"></div>
  </div>
  <div class="pane" data-page="files" data-title="백업 및 복원" id="files" hidden>
-  <p id="toNew" hidden></p>
-  <p id="toOld" hidden></p>
+  <p id="toNew" hidden>여기에서 백업 파일을 저장한 뒤 <a href="https://lights.missionalbible.org/?backup=1">새 주소에서 가져오기</a>를 여세요. 이 주소의 기록은 그대로 유지됩니다.</p>
+  <p id="toOld" hidden>이전 주소에서 읽던 기록이 있나요? <a href="https://imtseoul.github.io/missionalbible-lights/?backup=1">이전 주소에서 백업 파일을 저장</a>한 뒤 이 화면으로 돌아와 가져오세요.</p>
   <h3>이 브라우저에서 내보내기</h3>
   <p>현재 사용자의 이름, 팔로우, 좋아요, 읽기 기록과 설정을 파일 하나에 저장합니다. 다른 사람이 열어 볼 수 없는 곳에 보관하세요.</p>
   <button id="exportFile">백업 파일 저장</button>
@@ -853,7 +853,7 @@ window.addEventListener('appinstalled',()=>{
 if('serviceWorker' in navigator&&location.protocol==='https:'){
  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})
 }
-if(location.protocol==='file:')location.replace('https://imtseoul.github.io/missionalbible-lights/'+location.search+location.hash)
+if(location.protocol==='file:')location.replace('https://lights.missionalbible.org/'+location.search+location.hash)
 async function startLights(){
 const $=s=>document.querySelector(s)
 const paths={
@@ -1850,7 +1850,7 @@ let pane='root',navStack=[],renaming=false
 function syncSettings(){
  $('#activeName').textContent=current.name
  $('#toOld').hidden=location.hostname!=='lights.missionalbible.org'
- $('#toNew').hidden=true
+ $('#toNew').hidden=location.hostname!=='imtseoul.github.io'
  $('#readHint').textContent=choices.size[prefs.size]+' · '+choices.space[prefs.space]
  $('#mixHint').textContent=choices.mix[prefs.mix]
  $('#themeHint').textContent=choices.theme[prefs.theme]
