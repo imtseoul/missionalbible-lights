@@ -292,7 +292,8 @@ section:empty{display:none}
 .excerpt .read{display:inline;position:static;width:auto}
 .excerpt .expand{display:inline-block;position:relative;vertical-align:baseline;white-space:nowrap;color:var(--ink);font:650 .91em/1.1 var(--ui);letter-spacing:-.025em;min-height:0;min-width:56px;padding:0 5px 0 3px;text-align:left;touch-action:manipulation}
 .excerpt .expand::after{content:"";position:absolute;inset:-.34em 0 -.56em 0}
-.excerpt .expand:hover{color:var(--accent)}
+.excerpt,.excerpt .expand,.excerpt .expand::after{-webkit-tap-highlight-color:transparent}
+.excerpt .expand{-webkit-user-select:none;user-select:none}
 #manager{padding-top:0;width:min(510px,96vw);height:min(760px,89dvh);overflow-y:auto;overscroll-behavior:contain}
 #manager .controls{position:sticky;top:0;background:white;z-index:1;padding-top:12px}
 #done{font-weight:600;min-width:44px;color:var(--accent)}
@@ -2048,11 +2049,11 @@ const addedExcerpts=new MutationObserver(records=>{
   if(n.querySelector?.('.verseGroup'))fitPairs(n)
  }
 })
-function expandBody(article){
+function expandBody(article,keyboard=false){
  const more=article.querySelector('.expand:not([hidden])')
  if(!more)return
  const box=more.closest('.excerpt')
- const focused=box.contains(document.activeElement)
+ const focused=keyboard&&box.contains(document.activeElement)
  more.setAttribute('aria-expanded','true')
  fitExcerpt(box,true)
  if(focused){
@@ -2084,13 +2085,13 @@ feed.onclick=timeline.onclick=e=>{
  const twice=body&&pending?.article===article&&Math.hypot(pending.x-e.clientX,pending.y-e.clientY)<48
  cancelTap()
  if(b.matches('.retryPost')){queuePost(article);return}
- if(b.matches('.expand'))return expandBody(article)
+ if(b.matches('.expand'))return expandBody(article,e.detail===0)
  if(b.matches('button.source'))return showAuthor(i)
  if(b.matches('.share'))return openCard(i)
  if(b.matches('.like'))return likeAction(article)
  if(!body)return
  if(twice)return likeAction(article,true)
- if(e.detail===0)return expandBody(article)
+ if(e.detail===0)return expandBody(article,true)
  pending={article,x:e.clientX,y:e.clientY,timer:setTimeout(()=>{
   pending=null
   if(article.isConnected&&!$('dialog[open]'))expandBody(article)
