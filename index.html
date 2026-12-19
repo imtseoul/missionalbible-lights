@@ -193,7 +193,6 @@ article+article::before{content:"";position:absolute;inset-inline:0;top:calc((va
 .entry small{display:block;margin-bottom:4px}
 .entry:hover small{color:var(--accent)}
 #licenses{display:block;margin-top:24px}#profile .line button{width:44px}
-#profile .cover{width:52px;height:52px}
 textarea{display:block;width:100%;height:180px;color:inherit;background:white;border:none;font:17px/1.7 var(--serif)}
 
 .cover{width:46px;height:46px;display:block;flex:none;border-radius:50%;overflow:hidden}
@@ -283,6 +282,8 @@ section{padding-top:16px}
 section:empty{display:none}
 #empty{margin:5vh 0}
 .quote{font-size:22px;line-height:1.78}
+.quote.brief,.quote.english{text-wrap:balance}
+@media(min-width:540px){.read>.quote{text-wrap:balance}}
 .excerpt{position:relative;text-wrap:wrap;touch-action:manipulation}
 .excerpt:has(.expand:not([hidden])){cursor:pointer}
 .excerpt .read{display:inline;position:static;width:auto}
@@ -326,7 +327,6 @@ section:empty{display:none}
  .byline small{font-size:13px}
  #manager{width:100vw}
  .row .who{font-size:15px}
- #profile .cover{width:38px;height:38px}
  #identity{font-size:16px}
  .follow{font-size:13px}
  .bar select{max-width:48%}
@@ -396,8 +396,8 @@ section:empty{display:none}
 #copyLink input{width:100%;font:16px var(--ui);padding:10px}
 #copyLink button{float:right}
 @media(max-width:540px){
- #profile{padding:0 22px 48px}
- #panorama{width:calc(100% + 44px);margin-left:-22px;border-radius:0;aspect-ratio:2.85}
+ #profile{padding:0 24px 48px}
+ #panorama{width:calc(100% + 48px);margin-left:-24px;border-radius:0;aspect-ratio:2.85}
  .profilebar{height:54px}
  #identity{margin-top:-40px}
  #identity .cover{width:90px;height:90px;border-width:4px;font-size:46px}
@@ -460,6 +460,7 @@ nav #myLog{width:38px;margin-left:-10px;margin-right:-9px}
  .study.he .example{font-size:25px}
  .journalTabs button{font-size:14px}
 }
+@media(max-width:360px){#profile{padding-inline:18px}#panorama{width:calc(100% + 36px);margin-left:-18px}}
 @media(max-width:370px){nav{gap:10px;padding-inline:16px}#logo svg{width:67px}nav #myLog{width:32px;margin-left:-5px}}
 header{padding-top:env(safe-area-inset-top)}
 .profilebar{padding-top:env(safe-area-inset-top);box-sizing:content-box}
@@ -1032,9 +1033,10 @@ function card(i){
  if(!ready(i))return lazyCard(i)
  let [t,pos,q]=data[i],{author,work}=source(i)
  const long=!isStudy(i)&&q.length>=215
+ const brief=q.length<=100&&!q.includes('\n')
  return `<article data-id="${i}">
 <div class="by">${postHeader(i)}</div>
-${long?`<div class="quote excerpt"><span class="read">${q}</span><button class="expand" aria-expanded="false" hidden>… 더 보기</button></div>`:`<div class="read">${isStudy(i)?studyBody(i):'<span class="quote">'+q+'</span>'}</div>`}
+${long?`<div class="quote excerpt"><span class="read">${q}</span><button class="expand" aria-expanded="false" hidden>… 더 보기</button></div>`:`<div class="read">${isStudy(i)?studyBody(i):'<span class="quote'+(brief?' brief':'')+'">'+q+'</span>'}</div>`}
 <div class="actions">
 <button class="like" title="좋아요" aria-label="좋아요" aria-pressed="${likes.includes(i)}">${icon('like')}</button>
 <button class="share" title="이미지로 공유" aria-label="이미지로 공유" aria-haspopup="dialog">${icon('share')}</button>
