@@ -5,10 +5,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="lights">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="./favicon.png?v=4" type="image/png" sizes="64x64">
-<link rel="icon" href="./favicon.svg?v=4" type="image/svg+xml" sizes="any">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=4" sizes="180x180">
-<link rel="manifest" href="./site.webmanifest?v=6">
+<link rel="icon" href="./favicon.png?v=5" type="image/png" sizes="64x64">
+<link rel="icon" href="./favicon.svg?v=5" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=5" sizes="180x180">
+<link rel="manifest" href="./site.webmanifest?v=7">
 <title>lights</title>
 <meta name="description" content="성경과 신앙의 고전, 헬라어와 히브리어로 만나는 오늘의 말씀.">
 <link rel="canonical" href="https://imtseoul.github.io/missionalbible-lights/">
@@ -18,8 +18,8 @@
 <meta property="og:title" content="lights">
 <meta property="og:description" content="성경과 신앙의 고전, 헬라어와 히브리어로 만나는 오늘의 말씀.">
 <meta property="og:url" content="https://imtseoul.github.io/missionalbible-lights/">
-<meta property="og:image" content="https://imtseoul.github.io/missionalbible-lights/lights-share.png?v=4">
-<meta property="og:image:secure_url" content="https://imtseoul.github.io/missionalbible-lights/lights-share.png?v=4">
+<meta property="og:image" content="https://imtseoul.github.io/missionalbible-lights/lights-share.png?v=5">
+<meta property="og:image:secure_url" content="https://imtseoul.github.io/missionalbible-lights/lights-share.png?v=5">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="lights">
 <meta name="twitter:description" content="성경과 신앙의 고전, 헬라어와 히브리어로 만나는 오늘의 말씀.">
-<meta name="twitter:image" content="https://imtseoul.github.io/missionalbible-lights/lights-share.png?v=4">
+<meta name="twitter:image" content="https://imtseoul.github.io/missionalbible-lights/lights-share.png?v=5">
 <meta name="twitter:image:alt" content="lights · 내 길을 비추는 글">
 <style>
 /* Lora Bold wordmark. Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic). SIL Open Font License 1.1. */
@@ -514,7 +514,8 @@ main:has(#boot) #more{display:none}
 }
 :root[data-dark]{--nav-ink:#69a2cc;--nav-soft:#2f294c;color-scheme:dark;--paper:#12151a;--ink:#f1f3f7;--muted:#b0bac9;--soft:#242932;--rule:#303640;--tint:#233957;--danger:#ff9794;--accent:#8bb9ff;--control:#727e90;scrollbar-color:#525a69 var(--paper)}
 body,header,.profilebar,#manager .controls,dialog,.bar select,textarea{background:var(--paper);color:var(--ink)}
-#logo svg path,.aboutLogo svg path{fill:var(--ink)}
+#logo svg path,.aboutLogo svg path{fill:var(--navy)}
+[data-dark] :is(#logo,.aboutLogo) svg path{fill:var(--ink)}
 article+article::before{background:var(--rule);opacity:.67}
 #ptabs,.logRow+.logRow{border-color:var(--rule)}
 #reader,#readerName,#copyLink input,#query,#postAddress,#siteAddress{background:var(--soft);color:var(--ink)}
@@ -625,7 +626,7 @@ article+article::before{background:var(--rule);opacity:.67}
  .switchLine input:before{transition:transform .17s ease-out}
 }
 </style></head><body>
-<header><nav><button id="logo" aria-label="lights 홈"><svg viewBox="0 0 2513 1050" aria-hidden="true"><path fill="#000000" d="M27 696Q54 696 66 685Q78 675 81 655Q84 635 84 610V213Q84 196 85 173Q86 151 88 129Q72 130 51 131Q31 131 20 132V59Q65 59 96 54Q126 49 144 43Q162 36 169 30H221V603Q221 617 220 641Q219 666 217 688Q233 686 252 686Q270 685 280 685V759H27ZM326 696Q353 696 364 685Q376 675 379 655Q383 635 383 610V450Q383 432 384 410Q385 387 387 366Q371 367 350 367Q330 368 319 369V295Q364 295 394 291Q425 286 443 279Q461 272 468 266H520V603Q520 617 519 641Q518 666 516 688Q531 686 550 686Q569 685 579 685V759H326ZM446 190Q414 190 392 167Q371 144 371 111Q371 78 393 55Q416 32 446 32Q476 32 497 55Q518 78 518 111Q518 144 499 167Q479 190 446 190ZM831 1020Q749 1020 700 1002Q652 984 632 955Q611 926 611 894Q611 873 620 853Q629 833 649 814Q668 795 703 783Q664 772 648 748Q632 725 632 698Q632 673 652 641Q672 610 725 594Q685 577 659 542Q633 508 631 458Q629 401 660 356Q691 311 741 286Q791 261 846 261Q871 261 904 267Q937 274 961 291Q971 261 988 234Q1005 208 1029 191Q1053 174 1083 174Q1116 174 1133 191Q1150 208 1150 236Q1150 247 1145 261Q1139 275 1126 285Q1113 294 1090 294Q1076 294 1061 283Q1047 272 1044 257Q1031 261 1019 282Q1006 303 1004 319Q1032 344 1047 375Q1061 407 1061 444Q1061 500 1030 543Q998 586 949 610Q899 635 842 635Q830 635 814 634Q799 632 784 632Q763 632 749 640Q734 648 734 661Q734 679 762 686Q790 693 858 697Q932 701 987 716Q1043 731 1074 762Q1105 794 1105 850Q1105 892 1080 923Q1056 954 1016 976Q976 998 928 1009Q880 1020 831 1020ZM859 953Q928 953 963 928Q998 903 998 876Q998 856 983 843Q968 830 937 822Q907 814 859 813Q838 811 810 810Q782 809 761 805Q747 816 739 834Q731 851 730 868Q728 906 763 930Q799 953 859 953ZM846 570Q872 570 890 554Q908 538 917 512Q926 487 926 461Q926 428 917 396Q909 365 891 345Q873 325 845 325Q806 325 785 360Q764 395 764 439Q764 473 774 503Q783 534 802 552Q820 570 846 570ZM1426 696Q1453 696 1465 685Q1477 675 1480 655Q1484 635 1484 610L1483 473Q1482 410 1464 380Q1445 349 1405 349Q1381 349 1357 360Q1333 371 1317 385V603Q1317 617 1316 641Q1315 666 1313 688Q1329 686 1348 686Q1366 685 1376 685V759H1123V696Q1150 696 1162 685Q1174 675 1177 655Q1180 635 1180 610V213Q1180 196 1181 173Q1182 151 1184 129Q1168 130 1148 131Q1127 131 1116 132V59Q1161 59 1192 54Q1222 49 1240 43Q1258 36 1265 30H1317V315Q1336 299 1361 287Q1386 275 1412 268Q1438 261 1458 261Q1546 261 1584 311Q1621 362 1621 474V603Q1621 617 1620 641Q1619 666 1617 688Q1632 686 1651 686Q1669 685 1680 685V759H1426ZM1905 774Q1876 774 1849 767Q1822 760 1801 742Q1780 723 1767 686Q1755 649 1755 589L1757 356H1691V276Q1721 275 1749 256Q1777 236 1797 206Q1817 175 1823 141H1895L1894 276H2016V350L1894 353L1893 591Q1893 613 1897 635Q1902 656 1914 670Q1927 684 1951 684Q1964 684 1988 675Q2012 665 2039 626L2085 670Q2059 708 2031 730Q2003 751 1977 760Q1952 770 1932 772Q1913 774 1905 774ZM2317 774Q2276 774 2236 763Q2197 753 2175 736L2177 765H2103L2099 599H2162Q2165 628 2185 652Q2206 676 2238 690Q2271 704 2312 704Q2328 704 2343 700Q2358 695 2368 684Q2378 673 2378 656Q2378 638 2365 626Q2352 615 2328 604Q2303 594 2266 580Q2236 568 2206 556Q2176 543 2150 525Q2124 508 2109 481Q2094 455 2094 416Q2094 388 2104 360Q2115 333 2137 310Q2159 288 2193 274Q2228 261 2275 261Q2301 261 2334 269Q2368 277 2391 293V265H2464V436H2401Q2396 402 2378 378Q2360 354 2332 341Q2304 328 2269 328Q2245 328 2225 340Q2206 351 2206 379Q2206 401 2221 415Q2236 428 2263 436Q2290 445 2323 456Q2372 473 2411 495Q2449 517 2471 549Q2493 580 2493 625Q2493 676 2468 708Q2443 741 2403 758Q2363 774 2317 774Z"/></svg></button><button id="home" aria-label="홈" title="홈"></button><button id="following" aria-label="팔로잉" title="팔로잉"></button><button id="library" aria-label="좋아요" title="좋아요"></button><button id="settingsButton" aria-label="설정" title="설정" aria-haspopup="dialog" aria-controls="journal"></button></nav></header>
+<header><nav><button id="logo" aria-label="lights 홈"><svg viewBox="0 0 2513 1050" aria-hidden="true"><path fill="#2f294c" d="M27 696Q54 696 66 685Q78 675 81 655Q84 635 84 610V213Q84 196 85 173Q86 151 88 129Q72 130 51 131Q31 131 20 132V59Q65 59 96 54Q126 49 144 43Q162 36 169 30H221V603Q221 617 220 641Q219 666 217 688Q233 686 252 686Q270 685 280 685V759H27ZM326 696Q353 696 364 685Q376 675 379 655Q383 635 383 610V450Q383 432 384 410Q385 387 387 366Q371 367 350 367Q330 368 319 369V295Q364 295 394 291Q425 286 443 279Q461 272 468 266H520V603Q520 617 519 641Q518 666 516 688Q531 686 550 686Q569 685 579 685V759H326ZM446 190Q414 190 392 167Q371 144 371 111Q371 78 393 55Q416 32 446 32Q476 32 497 55Q518 78 518 111Q518 144 499 167Q479 190 446 190ZM831 1020Q749 1020 700 1002Q652 984 632 955Q611 926 611 894Q611 873 620 853Q629 833 649 814Q668 795 703 783Q664 772 648 748Q632 725 632 698Q632 673 652 641Q672 610 725 594Q685 577 659 542Q633 508 631 458Q629 401 660 356Q691 311 741 286Q791 261 846 261Q871 261 904 267Q937 274 961 291Q971 261 988 234Q1005 208 1029 191Q1053 174 1083 174Q1116 174 1133 191Q1150 208 1150 236Q1150 247 1145 261Q1139 275 1126 285Q1113 294 1090 294Q1076 294 1061 283Q1047 272 1044 257Q1031 261 1019 282Q1006 303 1004 319Q1032 344 1047 375Q1061 407 1061 444Q1061 500 1030 543Q998 586 949 610Q899 635 842 635Q830 635 814 634Q799 632 784 632Q763 632 749 640Q734 648 734 661Q734 679 762 686Q790 693 858 697Q932 701 987 716Q1043 731 1074 762Q1105 794 1105 850Q1105 892 1080 923Q1056 954 1016 976Q976 998 928 1009Q880 1020 831 1020ZM859 953Q928 953 963 928Q998 903 998 876Q998 856 983 843Q968 830 937 822Q907 814 859 813Q838 811 810 810Q782 809 761 805Q747 816 739 834Q731 851 730 868Q728 906 763 930Q799 953 859 953ZM846 570Q872 570 890 554Q908 538 917 512Q926 487 926 461Q926 428 917 396Q909 365 891 345Q873 325 845 325Q806 325 785 360Q764 395 764 439Q764 473 774 503Q783 534 802 552Q820 570 846 570ZM1426 696Q1453 696 1465 685Q1477 675 1480 655Q1484 635 1484 610L1483 473Q1482 410 1464 380Q1445 349 1405 349Q1381 349 1357 360Q1333 371 1317 385V603Q1317 617 1316 641Q1315 666 1313 688Q1329 686 1348 686Q1366 685 1376 685V759H1123V696Q1150 696 1162 685Q1174 675 1177 655Q1180 635 1180 610V213Q1180 196 1181 173Q1182 151 1184 129Q1168 130 1148 131Q1127 131 1116 132V59Q1161 59 1192 54Q1222 49 1240 43Q1258 36 1265 30H1317V315Q1336 299 1361 287Q1386 275 1412 268Q1438 261 1458 261Q1546 261 1584 311Q1621 362 1621 474V603Q1621 617 1620 641Q1619 666 1617 688Q1632 686 1651 686Q1669 685 1680 685V759H1426ZM1905 774Q1876 774 1849 767Q1822 760 1801 742Q1780 723 1767 686Q1755 649 1755 589L1757 356H1691V276Q1721 275 1749 256Q1777 236 1797 206Q1817 175 1823 141H1895L1894 276H2016V350L1894 353L1893 591Q1893 613 1897 635Q1902 656 1914 670Q1927 684 1951 684Q1964 684 1988 675Q2012 665 2039 626L2085 670Q2059 708 2031 730Q2003 751 1977 760Q1952 770 1932 772Q1913 774 1905 774ZM2317 774Q2276 774 2236 763Q2197 753 2175 736L2177 765H2103L2099 599H2162Q2165 628 2185 652Q2206 676 2238 690Q2271 704 2312 704Q2328 704 2343 700Q2358 695 2368 684Q2378 673 2378 656Q2378 638 2365 626Q2352 615 2328 604Q2303 594 2266 580Q2236 568 2206 556Q2176 543 2150 525Q2124 508 2109 481Q2094 455 2094 416Q2094 388 2104 360Q2115 333 2137 310Q2159 288 2193 274Q2228 261 2275 261Q2301 261 2334 269Q2368 277 2391 293V265H2464V436H2401Q2396 402 2378 378Q2360 354 2332 341Q2304 328 2269 328Q2245 328 2225 340Q2206 351 2206 379Q2206 401 2221 415Q2236 428 2263 436Q2290 445 2323 456Q2372 473 2411 495Q2449 517 2471 549Q2493 580 2493 625Q2493 676 2468 708Q2443 741 2403 758Q2363 774 2317 774Z"/></svg></button><button id="home" aria-label="홈" title="홈"></button><button id="following" aria-label="팔로잉" title="팔로잉"></button><button id="library" aria-label="좋아요" title="좋아요"></button><button id="settingsButton" aria-label="설정" title="설정" aria-haspopup="dialog" aria-controls="journal"></button></nav></header>
 <main><div id="pull" aria-hidden="true"><span></span></div><div class="bar"></div><div id="boot" role="status"><div class="dots"><i></i><i></i><i></i></div></div><section></section><div id="empty" hidden></div><button id="more" aria-label="더 읽기"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="moreText">더 읽기</span></button></main>
 <dialog aria-labelledby="title"><div class="line"><h2 id="title">이미지 카드</h2><button id="close" aria-label="닫기"></button></div><img id="preview" alt=""><div class="cardBtns"><button id="sendCard">공유하기</button><button id="copyPost">링크 복사</button><a id="downloadCard" download>이미지 저장</a></div><input id="postAddress" aria-label="게시물 링크" readonly hidden><div id="cardStatus" role="status"></div></dialog>
 <div id="profile" hidden>
@@ -654,7 +655,7 @@ article+article::before{background:var(--rule);opacity:.67}
  <div class="pane" data-page="root">
   <button class="prefRow accountRow" data-go="users">
    <span class="userIcon" data-symbol="user"></span>
-   <span><strong id="activeName"></strong><small>이 기기의 사용자 관리</small></span>
+   <span><strong id="activeName"></strong><small>이 브라우저의 사용자 관리</small></span>
   </button>
   <div class="prefGroup">
    <h3>내 활동</h3>
@@ -674,13 +675,13 @@ article+article::before{background:var(--rule);opacity:.67}
    <button class="prefRow" data-action="share" data-symbol="send">lights 공유</button>
    <button class="prefRow" data-go="info" data-symbol="info">lights 소개와 자료 출처</button>
    <button class="prefRow" data-go="policies" data-symbol="shield">개인정보와 이용 조건</button>
-   <a class="prefRow" data-symbol="message" href="https://missionalbible.org/contact" target="_blank" rel="noopener noreferrer">의견 보내기</a>
+   <a class="prefRow" data-symbol="message" aria-label="의견 보내기" href="mailto:info@imt.or.kr">의견 보내기<span class="value">info@imt.or.kr</span></a>
   </div>
   <p class="version"><span class="powered">powered by 미셔널신학연구소</span><br><span data-version></span></p>
  </div>
  <div class="pane" data-page="users" data-title="사용자 관리" hidden>
   <label for="reader" class="prefLabel">현재 사용자</label>
-  <div class="line chooser"><select id="reader" aria-label="이 기기의 사용자"></select><button id="newReader">사용자 추가</button></div>
+  <div class="line chooser"><select id="reader" aria-label="이 브라우저의 사용자"></select><button id="newReader">사용자 추가</button></div>
   <p>사용자마다 팔로우, 좋아요, 읽기 기록과 설정을 따로 저장합니다. 같은 브라우저를 쓰는 사람은 비밀번호 없이 다른 사용자로 전환할 수 있습니다.</p>
   <button class="prefRow" data-action="rename" data-symbol="edit">이름 바꾸기</button>
   <button class="prefRow" data-go="files" data-symbol="files">백업 및 복원</button>
@@ -696,10 +697,12 @@ article+article::before{background:var(--rule);opacity:.67}
   <div id="activity"></div>
  </div>
  <div class="pane" data-page="files" data-title="백업 및 복원" id="files" hidden>
-  <h3>이 기기에서 내보내기</h3>
+  <p id="toNew" hidden></p>
+  <p id="toOld" hidden></p>
+  <h3>이 브라우저에서 내보내기</h3>
   <p>현재 사용자의 이름, 팔로우, 좋아요, 읽기 기록과 설정을 파일 하나에 저장합니다. 다른 사람이 열어 볼 수 없는 곳에 보관하세요.</p>
   <button id="exportFile">백업 파일 저장</button>
-  <h3>다른 기기에서 이어 읽기</h3>
+  <h3>백업 파일로 이어 읽기</h3>
   <p>lights에서 저장한 JSON 파일을 선택하세요. 기존 기록은 그대로 두고 새 사용자로 추가합니다.</p>
   <button id="chooseFile">백업 파일 가져오기</button><input type="file" id="archive" accept=".json,application/json" hidden>
   <p>백업과 복원은 브라우저 안에서 이루어집니다. 기기 간 자동 동기화는 지원하지 않습니다.</p>
@@ -757,47 +760,50 @@ article+article::before{background:var(--rule);opacity:.67}
   <p>아우구스티누스의 『고백록』 1권과 10권은 라틴어에서 AI로 직접 번역했습니다. 편지와 설교, 신조 등은 미셔널바이블 한국어 교부 문헌의 AI 번역에서 발췌했습니다.</p>
   <h3>종교개혁과 신앙고백</h3>
   <p>루터의 95개 논제는 라틴어에서 AI로 직접 번역했습니다. 신앙고백과 교리문답, 총회 결정문은 미셔널바이블 종교개혁 시대 신앙고백 문헌의 한국어 AI 번역에서 발췌했습니다.</p>
-  <p>본문이나 출처에 오류가 보이면 글 주소와 수정할 부분을 <a href="https://missionalbible.org/contact">문의 페이지</a>로 보내 주세요.</p>
+  <p>본문이나 출처에 오류가 보이면 글 주소와 수정할 부분을 <a href="mailto:info@imt.or.kr">info@imt.or.kr</a>로 보내 주세요.</p>
   <button class="prefRow" data-go="rights" data-symbol="copyright">저작권과 자료별 이용 조건</button>
  </div>
  <div class="pane" data-page="policies" data-title="개인정보와 이용 조건" hidden>
   <button class="prefRow" data-go="privacy" data-symbol="shield">개인정보 처리 안내</button>
-  <button class="prefRow" data-go="terms" data-symbol="files">서비스 이용 조건</button>
+  <button class="prefRow" data-go="terms" data-symbol="files">서비스 이용 안내</button>
   <button class="prefRow" data-go="rights" data-symbol="copyright">저작권과 자료별 이용 조건</button>
   <button class="prefRow" data-go="licences" data-symbol="code">오픈소스 라이선스</button>
-  <p>기록을 관리하려면 설정에서 ‘내 기록’ 또는 ‘사용자 관리’를 여세요.</p>
+  <p>이용 문의 · <a href="mailto:info@imt.or.kr">info@imt.or.kr</a></p>
  </div>
  <div class="pane prose" data-page="privacy" data-title="개인정보 처리 안내" hidden>
   <p class="stamp">lights · 2026년 12월 19일</p>
-  <h3>기기에 저장하는 정보</h3>
-  <p>로그인 없이 이어 읽을 수 있도록 브라우저에 이름이나 별명, 사용자 구분 번호, 설정, 팔로우, 좋아요와 새로고침 횟수를 저장합니다. 읽기 기록을 켜면 읽은 글의 번호와 시각, 읽은 시간을 반영한 점수도 저장합니다.</p>
-  <p>같은 브라우저에서는 다른 사용자로 전환해 기록을 볼 수 있습니다. 이름 대신 별명을 사용할 수 있습니다.</p>
-  <h3>글을 불러올 때</h3>
-  <p>추천 서버는 팔로우 여부, 새로고침 횟수, 피드 설정, 중복을 줄이기 위한 글 번호를 받습니다. 맞춤 추천을 켜면 좋아요와 읽기 반응을 계정과 문헌, 주제별로 합산한 값도 받습니다. 프로필에서 검색하면 해당 계정과 검색어를 보냅니다.</p>
-  <p>서버는 요청을 처리할 때 이 정보를 사용합니다. lights는 개인별 기록을 서버의 데이터베이스에 저장하지 않습니다. 사용자 이름과 백업 파일은 전송하지 않습니다.</p>
-  <h3>접속 기록</h3>
-  <p>웹 화면은 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>에서, 글 조회와 추천은 <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>에서 제공합니다. 접속 IP 주소 등 통신 정보가 보안과 요청 횟수 제한을 위해 해외 서버에서 처리될 수 있습니다. 각 사업자의 접속 기록은 해당 사업자의 정책에 따라 보관됩니다.</p>
-  <h3>기록 보관과 삭제</h3>
-  <p>팔로우와 좋아요의 변경 이력은 최근 2,000건까지 저장합니다. 최근에 불러온 글은 오프라인 읽기를 위해 브라우저에 최대 64편까지 보관합니다. 사용자별 기록은 직접 지우거나 브라우저가 저장 공간을 비울 때까지 유지됩니다.</p>
-  <p>‘내 기록’에서 읽기 기록을 끄거나 지울 수 있습니다. ‘피드 추천’에서 기록 반영을 끌 수 있고, ‘사용자 관리’에서 현재 사용자의 기록과 설정을 지울 수 있습니다. 오프라인 글은 브라우저에서 사이트 데이터를 지울 때 삭제됩니다. 이때 다른 사용자의 기록도 사라질 수 있습니다. 내려받은 백업 파일은 따로 삭제하세요.</p>
-  <h3>문의와 권리 행사</h3>
-  <p>본인이나 법정대리인은 기록의 열람, 정정, 삭제와 처리 정지를 미셔널신학연구소에 문의할 수 있습니다. 이름과 읽기 기록은 해당 브라우저에서 직접 관리할 수 있습니다.</p>
+  <h3>이 브라우저에 저장되는 기록</h3>
+  <p>이름이나 별명, 사용자 구분 번호, 설정, 팔로우, 좋아요, 새로고침 횟수와 지금까지 열린 계정을 저장합니다. ‘읽기 기록 저장’을 켜면 글 번호, 열람 시각과 글이 화면에 보인 시간을 바탕으로 계산한 점수도 저장합니다.</p>
+  <p>사용자는 비밀번호 없이 전환할 수 있습니다. 같은 브라우저를 쓰는 사람도 내 기록을 볼 수 있습니다.</p>
+  <h3>서버로 보내는 정보</h3>
+  <p>글을 불러올 때 필요한 글 번호를 보냅니다. 홈 피드에서는 중복을 줄이기 위해 이미 불러온 글 번호를 보내고, 추천을 위해 팔로우 여부와 새로고침 횟수, 추천 설정을 보냅니다. 프로필에서 검색할 때는 해당 계정과 검색어를 보냅니다.</p>
+  <p>‘좋아요와 읽기 기록 반영’을 켜면 좋아요와 읽기 반응을 계정·문헌·주제별로 합산해 보냅니다. 추천 서버는 요청을 처리할 때 이 값을 사용하며 사용자별 기록을 따로 보관하지 않습니다. 이름과 백업 파일은 보내지 않습니다.</p>
+  <h3>기록을 끄거나 지우려면</h3>
+  <p>‘내 기록’에서 읽기 기록 저장을 끄거나 이전 기록을 지울 수 있습니다. ‘피드 추천’에서 추천 반영을 끄거나 초기화해도 기존 기록은 지워지지 않습니다.</p>
+  <p>‘사용자 관리’에서 현재 사용자의 기록과 설정을 지울 수 있습니다. 브라우저의 사이트 데이터를 삭제하면 같은 사이트에 저장한 다른 사용자의 기록도 지워질 수 있습니다. 내려받은 백업 파일은 별도로 삭제하세요.</p>
+  <h3>보관 기간과 접속 기록</h3>
+  <p>브라우저 기록은 직접 지우거나 브라우저가 저장 공간을 비울 때까지 유지됩니다. 팔로우와 좋아요의 변경 이력은 합계 2,000건까지, 오프라인용 글은 최근에 불러온 64편까지 저장합니다.</p>
+  <p>웹페이지를 제공하는 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>는 보안을 위해 접속 IP 주소를 기록합니다. 글 조회와 추천을 처리하는 <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>에서는 IP 주소를 이용해 요청 횟수를 제한합니다. 접속 정보는 해외 서버에서 처리될 수 있으며 보관 기간은 각 서비스의 정책을 따릅니다.</p>
+  <h3>개인정보 문의</h3>
+  <p>본인 또는 법정대리인은 열람·정정·삭제·처리 정지에 관해 미셔널신학연구소에 문의할 수 있습니다. 브라우저에만 저장된 기록은 연구소에서 열람하거나 복구할 수 없습니다.</p>
   <p><a href="mailto:info@imt.or.kr">info@imt.or.kr</a> · <a href="tel:+82221979323">02-2197-9323</a></p>
-  <p>미셔널바이블 문의 양식을 이용할 때는 <a href="https://missionalbible.org/privacy">미셔널바이블 개인정보처리방침</a>이 적용됩니다.</p>
+  <p>이메일 문의 시 보낸 사람의 주소와 내용을 답변에 사용합니다. 답변이나 후속 협의가 끝나면 <a href="https://missionalbible.org/privacy">연구소의 이메일 문의 처리 방침</a>에 따라 삭제합니다.</p>
  </div>
- <div class="pane prose" data-page="terms" data-title="서비스 이용 조건" hidden>
-  <p class="stamp">lights · 2026년 12월 19일</p>
-  <h3>이용 방법</h3><p>lights에서는 회원가입 없이 글을 읽고, 계정을 팔로우하고, 좋아요를 누른 글을 다시 볼 수 있습니다. 처음 접속하거나 새 글을 받을 때는 인터넷 연결이 필요합니다.</p>
-  <h3>기기와 기록</h3><p>사용자 전환은 한 브라우저에서 기록을 구분하는 기능입니다. 다른 기기나 브라우저에서 이어 읽으려면 미리 백업 파일을 저장하세요. 기기에서 지운 기록은 백업 파일이 있어야 복원할 수 있습니다.</p>
-  <h3>인용과 공유</h3><p>공유 버튼으로 글의 이미지와 주소를 보낼 수 있습니다. 인용하거나 다시 게시할 때는 성경 장절이나 문헌의 출처를 밝히고 해당 자료의 이용 조건을 지켜 주세요.</p>
-  <p>서비스와 자료에 관한 문의는 <a href="https://missionalbible.org/contact">미셔널바이블 문의하기</a>에서 받습니다. 미셔널바이블 웹사이트의 <a href="https://missionalbible.org/legal">이용약관</a>도 확인할 수 있습니다.</p>
+ <div class="pane prose" data-page="terms" data-title="서비스 이용 안내" hidden>
+  <h3>읽기와 백업</h3>
+  <p>회원가입 없이 사용할 수 있습니다. 처음 접속하거나 새 글을 받을 때는 인터넷 연결이 필요합니다. 이전에 불러온 글은 브라우저에 남아 있는 범위에서 오프라인으로 읽을 수 있습니다.</p>
+  <p>기록은 사이트 주소와 브라우저별로 저장됩니다. 기기나 주소가 바뀌면 이전 브라우저에서 백업한 파일을 새 주소의 ‘설정 → 백업 및 복원’에서 가져오세요.</p>
+  <button class="prefRow" data-go="files" data-symbol="files">백업 및 복원</button>
+  <h3>본문과 출처</h3>
+  <p>한국어 성경은 히브리어와 헬라어 본문을 AI로 번역한 글입니다. 프로필의 이름은 본문 화자나 전통적인 저자 표기를 따릅니다. 게시물에 표시된 날짜는 lights에 공개된 날입니다.</p>
+  <p>글을 인용할 때는 장절이나 문헌의 출처를 밝히고 아래의 자료별 이용 조건을 확인하세요.</p>
   <button class="prefRow" data-go="rights" data-symbol="copyright">자료별 이용 조건</button>
  </div>
  <div class="pane prose" data-page="rights" data-title="저작권과 자료 이용" hidden>
-  <h3>인용과 이미지 공유</h3><p>이미지의 © 2026 Missional Bible 표기는 카드 디자인에 적용됩니다. 인용한 글에는 자료별 이용 조건이 적용됩니다. 공유할 때는 출처를 확인할 수 있도록 글 주소를 함께 보내 주세요.</p>
-  <h3>성경</h3><p>신약과 헬라어 구절은 <a href="https://github.com/Faithlife/SBLGNT">SBLGNT</a>에서 발췌해 번역했습니다. Copyright 2010 by the Society of Biblical Literature and Logos Bible Software. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>에 따라 출처와 변경 내용을 표시하세요.</p>
+  <h3>인용과 이미지 공유</h3><p>© 2026 Missional Bible은 카드 디자인에 대한 표시입니다. 카드에 실린 글은 아래 자료별 이용 조건을 따릅니다. 공유할 때는 출처를 확인할 수 있도록 글 주소를 함께 보내 주세요.</p>
+  <h3>성경</h3><p>신약과 헬라어 구절은 <a href="https://github.com/Faithlife/SBLGNT">SBLGNT</a>에서 발췌해 번역했습니다. Copyright 2010 by the Society of Biblical Literature and Logos Bible Software. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>에 따라 재배포할 때는 출처와 라이선스 링크를 표시하고, 내용을 바꾸었다면 그 사실을 밝혀 주세요.</p>
   <p>구약의 히브리어 자료는 <a href="https://github.com/openscriptures/morphhb">Open Scriptures Hebrew Bible</a>에서 확인할 수 있습니다. <a href="https://ebible.org/engwebp/copyright.htm"><i>World English Bible</i></a>은 퍼블릭 도메인입니다.</p>
-  <h3>교부 문헌</h3><p><a href="https://patristics.missionalbible.org/rights.html">미셔널바이블 한국어 교부 문헌</a>에서 발췌한 번역에는 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>이 적용됩니다. 출처와 변경 내용을 표시하고, 수정한 번역을 배포할 때는 동일한 조건을 따르세요.</p>
+  <h3>교부 문헌</h3><p><a href="https://patristics.missionalbible.org/rights.html">미셔널바이블 한국어 교부 문헌</a>에서 발췌한 번역에는 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>이 적용됩니다. 재배포할 때는 출처와 라이선스 링크를 표시하세요. 수정한 번역을 공유할 때는 변경 사실을 밝히고 같은 라이선스를 적용하세요.</p>
   <h3>신앙고백과 교리문답</h3><p>판본과 번역의 조건은 <a href="https://confessions.missionalbible.org/rights/index.html">종교개혁 시대 신앙고백 문헌의 출처와 이용 조건</a>에서 확인하세요.</p>
   <a href="https://github.com/imtseoul/missionalbible-lights#readme">자료별 출처 전체 보기</a>
  </div>
@@ -962,7 +968,7 @@ const choices={
  size:{small:'작게',normal:'기본',large:'크게',largest:'아주 크게'},
  space:{compact:'좁게',normal:'기본',loose:'넓게'},
  theme:{light:'밝은 화면',dark:'어두운 화면',system:'기기 설정'},
- mix:{familiar:'팔로우 위주',balanced:'균형 있게',discover:'새로운 계정'}
+ mix:{familiar:'팔로우 위주',balanced:'균형 있게',discover:'다른 계정'}
 }
 function preferences(raw){
  const v=raw&&typeof raw==='object'?raw:{}
@@ -1827,7 +1833,7 @@ $('.aboutLogo').append($('#logo svg').cloneNode(true))
 for(const node of journal.querySelectorAll('[data-version]'))node.textContent='버전 2026.12.19'
 for(const node of journal.querySelectorAll('[data-symbol]'))node.insertAdjacentHTML('afterbegin',icon(node.dataset.symbol))
 for(const node of journal.querySelectorAll('.prefRow'))node.insertAdjacentHTML('beforeend',icon(node.matches('a')?'external':'right').replace('<svg ','<svg class="chev" '))
-for(const a of journal.querySelectorAll('a')){a.target='_blank';a.rel='noopener noreferrer'}
+for(const a of journal.querySelectorAll('a[href^="https://"]')){a.target='_blank';a.rel='noopener noreferrer'}
 for(const node of journal.querySelectorAll('div[data-pref]')){
  const name=node.dataset.pref
  for(const [value,label] of Object.entries(choices[name])){
@@ -1843,6 +1849,8 @@ const panes=new Map([...journal.querySelectorAll('.pane')].map(el=>[el.dataset.p
 let pane='root',navStack=[],renaming=false
 function syncSettings(){
  $('#activeName').textContent=current.name
+ $('#toOld').hidden=location.hostname!=='lights.missionalbible.org'
+ $('#toNew').hidden=true
  $('#readHint').textContent=choices.size[prefs.size]+' · '+choices.space[prefs.space]
  $('#mixHint').textContent=choices.mix[prefs.mix]
  $('#themeHint').textContent=choices.theme[prefs.theme]
@@ -2247,7 +2255,7 @@ window.addEventListener('popstate',e=>{
  navigate(routeKey(),e.state?.lights===sessionTag?e.state.id:0)
 })
 $('#sendLink').onclick=async()=>{
- const url=location.href.split('?')[0].split('#')[0]+linkFor(keyNow)
+ const url=siteURL+linkFor(keyNow)
  try{
   if(navigator.share){await navigator.share({title:document.title,url});return}
  }catch(e){if(e.name==='AbortError')return}
@@ -2941,6 +2949,11 @@ $('#boot').remove()
 render()
 openSharedPost()
 clockTick()
+if(new URLSearchParams(location.search).get('backup')==='1'&&!location.hash){
+ openSettings()
+ enterPane('files',journal.querySelector('[data-page="root"] [data-go="files"]'))
+ history.replaceState(history.state,'',location.pathname)
+}
 if(routeKey()){
  const key=routeKey()
  if(location.hash!==linkFor(key))history.replaceState(history.state,'',linkFor(key))

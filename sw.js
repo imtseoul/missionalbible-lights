@@ -1,10 +1,10 @@
-const cacheName='missionalbible-lights-shell-13'
+const cacheName='missionalbible-lights-shell-14'
 const root=new URL('./',self.location.href).href
 const page=new URL('index.html',root).href
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(cacheName).then(async cache=>{
-  const response=await fetch(page+'?shell=13',{cache:'reload'})
-  if(!response.ok||!(await response.clone().text()).includes('--navy:#2f294c'))throw Error('Unavailable')
+  const response=await fetch(page+'?shell=14',{cache:'reload'})
+  if(!response.ok||!(await response.clone().text()).includes('id="toOld"'))throw Error('Unavailable')
   await cache.put(page,response)
   await self.skipWaiting()
  }))
@@ -22,6 +22,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  await caches.delete('missionalbible-lights-shell-10')
  await caches.delete('missionalbible-lights-shell-11')
  await caches.delete('missionalbible-lights-shell-12')
+ await caches.delete('missionalbible-lights-shell-13')
  await self.clients.claim()
 })()))
 self.addEventListener('fetch',event=>{
