@@ -1,10 +1,10 @@
-const cacheName='missionalbible-lights-shell-10'
+const cacheName='missionalbible-lights-shell-11'
 const root=new URL('./',self.location.href).href
 const page=new URL('index.html',root).href
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(cacheName).then(async cache=>{
-  const response=await fetch(page+'?shell=10',{cache:'reload'})
-  if(!response.ok||!(await response.clone().text()).includes('powered by 미셔널신학연구소'))throw Error('Unavailable')
+  const response=await fetch(page+'?shell=11',{cache:'reload'})
+  if(!response.ok||!(await response.clone().text()).includes('Lora Bold wordmark'))throw Error('Unavailable')
   await cache.put(page,response)
   await self.skipWaiting()
  }))
@@ -19,6 +19,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  await caches.delete('missionalbible-lights-shell-7')
  await caches.delete('missionalbible-lights-shell-8')
  await caches.delete('missionalbible-lights-shell-9')
+ await caches.delete('missionalbible-lights-shell-10')
  await self.clients.claim()
 })()))
 self.addEventListener('fetch',event=>{
