@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="application-name" content="라이츠">
+<meta name="application-name" content="lights">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="라이츠">
+<meta name="apple-mobile-web-app-title" content="lights">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="./favicon.png?v=3" type="image/png" sizes="64x64">
 <link rel="icon" href="./favicon.svg?v=3" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3" sizes="180x180">
-<link rel="manifest" href="./site.webmanifest?v=4">
-<title>lights 라이츠 | 내 길을 비추는 글</title>
+<link rel="manifest" href="./site.webmanifest?v=5">
+<title>lights</title>
 <meta name="description" content="성경과 신앙의 고전, 헬라어와 히브리어로 만나는 오늘의 말씀.">
 <link rel="canonical" href="https://imtseoul.github.io/missionalbible-lights/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="라이츠">
+<meta property="og:site_name" content="lights">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="lights 라이츠 | 내 길을 비추는 글">
+<meta property="og:title" content="lights">
 <meta property="og:description" content="성경과 신앙의 고전, 헬라어와 히브리어로 만나는 오늘의 말씀.">
 <meta property="og:url" content="https://imtseoul.github.io/missionalbible-lights/">
 <meta property="og:image" content="https://imtseoul.github.io/missionalbible-lights/lights-share.png?v=3">
@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="lights · 내 길을 비추는 글">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="lights 라이츠 | 내 길을 비추는 글">
+<meta name="twitter:title" content="lights">
 <meta name="twitter:description" content="성경과 신앙의 고전, 헬라어와 히브리어로 만나는 오늘의 말씀.">
 <meta name="twitter:image" content="https://imtseoul.github.io/missionalbible-lights/lights-share.png?v=3">
 <meta name="twitter:image:alt" content="lights · 내 길을 비추는 글">
@@ -415,7 +415,6 @@ section:empty{display:none}
 }
 #logo svg{width:97px}
 nav{gap:23px}
-nav #settingsButton{width:38px;margin-left:-10px;margin-right:-9px}
 
 #settingsButton svg{width:22px;height:22px}
 .byline{position:relative;min-width:0;padding-left:49px;min-height:40px;display:flex;flex-direction:column;justify-content:center}
@@ -458,41 +457,31 @@ nav #settingsButton{width:38px;margin-left:-10px;margin-right:-9px}
 #readerForm .line{margin-top:12px}
 @media(max-width:540px){
  nav{gap:15px}#logo svg{width:78px}
- nav #settingsButton{width:32px;margin-left:-6px}
 
  .study .example{font-size:21px}
  .study.he .example{font-size:25px}
  .journalTabs button{font-size:14px}
 }
 @media(max-width:360px){#profile{padding-inline:18px}#panorama{width:calc(100% + 36px);margin-left:-18px}}
-@media(max-width:370px){nav{gap:10px;padding-inline:16px}#logo svg{width:67px}nav #settingsButton{width:32px;margin-left:-5px}}
+@media(max-width:370px){nav{gap:10px;padding-inline:16px}#logo svg{width:67px}}
 header{padding-top:env(safe-area-inset-top)}
 .profilebar{padding-top:env(safe-area-inset-top);box-sizing:content-box}
-nav{gap:10px}
-nav button:not(#logo),nav #settingsButton{margin:0;position:relative;width:46px;min-width:0;min-height:44px;flex:none;color:#495568}
-
-nav button:not(#logo) svg,nav #settingsButton svg{width:23px;height:23px;stroke-width:1.8}
+nav{--step:56px;--glyph:23px;gap:0;overflow:visible}
+nav button:not(#logo){margin:0;position:relative;width:var(--step);min-height:44px;flex:none;color:#495568}
+nav button:not(#logo) svg{width:var(--glyph);height:var(--glyph);stroke-width:1.8}
+nav #settingsButton{margin-right:calc((var(--glyph) - var(--step))/2)}
 nav button:not(#logo):hover{color:var(--accent)}
 nav [aria-pressed=true] svg{fill:currentColor}
 nav [aria-pressed=true] .cutout{stroke:white}
 nav #following.changed:after{top:calc(50% - 15px);right:calc(50% - 15px);box-shadow:0 0 0 2px white}
 @media(max-width:540px){
- nav{gap:4px;padding-inline:20px}
+ nav{--step:clamp(46px,14vw,56px);--glyph:22px;padding-inline:24px}
  nav #logo svg{width:76px}
- nav button:not(#logo),nav #settingsButton{width:clamp(44px,calc((100vw - 139px)/4),52px)}
-
- nav button:not(#logo) svg,nav #settingsButton svg{width:22px;height:22px}
 }
-@media(max-width:370px){
- nav{padding-inline:12px}
- nav #logo svg{width:60px}
- nav button:not(#logo),nav #settingsButton{width:44px}
-
- nav button:not(#logo) svg,nav #settingsButton svg{width:21px;height:21px}
+@media(max-width:360px){
+ nav{--glyph:21px;padding-inline:18px}
+ nav #logo svg{width:67px}
 }
-
-nav #settingsButton{margin-right:-9px}
-@media(max-width:370px){nav{gap:2px;padding-inline:16px}nav #settingsButton{margin-right:-7px}}
 .cardBtns{gap:7px}
 .cardBtns>*{font-size:14px;white-space:nowrap}
 #sendCard{flex:1.22}
@@ -581,7 +570,9 @@ article+article::before{background:var(--rule);opacity:.67}
 .prose .stamp{font-size:14px;color:var(--muted);margin-top:0}
 .prose h3{margin-top:25px}
 .prose h3:first-child{margin-top:8px}
-.aboutLogo svg{width:107px;height:auto;display:block;margin:19px 0}
+.aboutLogo svg{width:107px;height:auto;display:block;margin:19px 0 5px}
+.powered{font-size:14px;color:var(--muted);letter-spacing:0}
+.pane .version .powered{display:inline-block;margin-bottom:2px}
 .pane .motto,.sample .quote{color:var(--ink);font-family:var(--serif);margin:0 0 6px}
 .pane .motto{font-size:20px;line-height:1.75}
 .pane[data-page=info]>small{display:block;margin-bottom:18px}
@@ -631,7 +622,7 @@ article+article::before{background:var(--rule);opacity:.67}
  .switchLine input:before{transition:transform .17s ease-out}
 }
 </style></head><body>
-<header><nav><button id="logo" aria-label="라이츠 홈"><svg viewBox="0 0 2667 1050" aria-hidden="true"><path fill="#000000" d="M207 65V790H70V65ZM485 65V166H348V65ZM485 262V790H348V262ZM847 1002Q750 1002 691 965Q632 928 619 860L756 844Q763 875 787 894Q812 912 851 912Q908 912 934 876Q960 841 960 772L961 692H960Q938 741 896 765Q853 789 791 789Q698 789 647 720Q597 650 597 521Q597 392 649 322Q701 251 801 251Q858 251 898 275Q938 299 960 347H963Q963 335 964 317Q965 300 967 284Q968 268 970 262H1100Q1097 314 1097 384V774Q1097 887 1033 944Q969 1002 847 1002ZM961 519Q961 437 932 391Q903 346 850 346Q795 346 767 390Q740 434 740 521Q740 607 767 651Q794 694 849 694Q903 694 932 648Q961 602 961 519ZM1372 367Q1399 307 1441 279Q1483 252 1542 252Q1625 252 1670 304Q1715 355 1715 455V790H1579V494Q1579 424 1555 390Q1532 355 1484 355Q1435 355 1404 398Q1374 440 1374 507V790H1236V65H1374V263Q1374 281 1373 298Q1373 316 1372 333Q1371 350 1370 367ZM2098 782Q2048 799 1982 799Q1922 799 1889 766Q1856 733 1856 666V354H1790V262H1863L1906 138H1992V262H2092V354H1992V629Q1992 667 2007 686Q2021 704 2052 704Q2067 704 2098 697ZM2625 636Q2625 712 2563 756Q2500 800 2389 800Q2280 800 2222 765Q2165 731 2146 658L2266 640Q2276 678 2302 693Q2327 709 2389 709Q2447 709 2473 694Q2500 680 2500 648Q2500 623 2478 608Q2457 593 2406 583Q2368 575 2337 568Q2307 561 2285 553Q2263 546 2250 540Q2209 520 2188 489Q2167 457 2167 412Q2167 336 2225 294Q2283 251 2390 251Q2484 251 2542 288Q2599 325 2613 394L2492 407Q2486 374 2463 359Q2440 343 2390 343Q2341 343 2317 355Q2292 368 2292 397Q2292 420 2311 433Q2330 447 2375 456Q2437 468 2485 482Q2533 495 2562 514Q2591 532 2608 561Q2625 590 2625 636Z"/></svg></button><button id="home" aria-label="홈" title="홈"></button><button id="following" aria-label="팔로잉" title="팔로잉"></button><button id="library" aria-label="좋아요" title="좋아요"></button><button id="settingsButton" aria-label="설정" title="설정" aria-haspopup="dialog" aria-controls="journal"></button></nav></header>
+<header><nav><button id="logo" aria-label="lights 홈"><svg viewBox="0 0 2667 1050" aria-hidden="true"><path fill="#000000" d="M207 65V790H70V65ZM485 65V166H348V65ZM485 262V790H348V262ZM847 1002Q750 1002 691 965Q632 928 619 860L756 844Q763 875 787 894Q812 912 851 912Q908 912 934 876Q960 841 960 772L961 692H960Q938 741 896 765Q853 789 791 789Q698 789 647 720Q597 650 597 521Q597 392 649 322Q701 251 801 251Q858 251 898 275Q938 299 960 347H963Q963 335 964 317Q965 300 967 284Q968 268 970 262H1100Q1097 314 1097 384V774Q1097 887 1033 944Q969 1002 847 1002ZM961 519Q961 437 932 391Q903 346 850 346Q795 346 767 390Q740 434 740 521Q740 607 767 651Q794 694 849 694Q903 694 932 648Q961 602 961 519ZM1372 367Q1399 307 1441 279Q1483 252 1542 252Q1625 252 1670 304Q1715 355 1715 455V790H1579V494Q1579 424 1555 390Q1532 355 1484 355Q1435 355 1404 398Q1374 440 1374 507V790H1236V65H1374V263Q1374 281 1373 298Q1373 316 1372 333Q1371 350 1370 367ZM2098 782Q2048 799 1982 799Q1922 799 1889 766Q1856 733 1856 666V354H1790V262H1863L1906 138H1992V262H2092V354H1992V629Q1992 667 2007 686Q2021 704 2052 704Q2067 704 2098 697ZM2625 636Q2625 712 2563 756Q2500 800 2389 800Q2280 800 2222 765Q2165 731 2146 658L2266 640Q2276 678 2302 693Q2327 709 2389 709Q2447 709 2473 694Q2500 680 2500 648Q2500 623 2478 608Q2457 593 2406 583Q2368 575 2337 568Q2307 561 2285 553Q2263 546 2250 540Q2209 520 2188 489Q2167 457 2167 412Q2167 336 2225 294Q2283 251 2390 251Q2484 251 2542 288Q2599 325 2613 394L2492 407Q2486 374 2463 359Q2440 343 2390 343Q2341 343 2317 355Q2292 368 2292 397Q2292 420 2311 433Q2330 447 2375 456Q2437 468 2485 482Q2533 495 2562 514Q2591 532 2608 561Q2625 590 2625 636Z"/></svg></button><button id="home" aria-label="홈" title="홈"></button><button id="following" aria-label="팔로잉" title="팔로잉"></button><button id="library" aria-label="좋아요" title="좋아요"></button><button id="settingsButton" aria-label="설정" title="설정" aria-haspopup="dialog" aria-controls="journal"></button></nav></header>
 <main><div id="pull" aria-hidden="true"><span></span></div><div class="bar"></div><div id="boot" role="status"><div class="dots"><i></i><i></i><i></i></div></div><section></section><div id="empty" hidden></div><button id="more" aria-label="더 읽기"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="moreText">더 읽기</span></button></main>
 <dialog aria-labelledby="title"><div class="line"><h2 id="title">이미지 카드</h2><button id="close" aria-label="닫기"></button></div><img id="preview" alt=""><div class="cardBtns"><button id="sendCard">공유하기</button><button id="copyPost">링크 복사</button><a id="downloadCard" download>이미지 저장</a></div><input id="postAddress" aria-label="게시물 링크" readonly hidden><div id="cardStatus" role="status"></div></dialog>
 <div id="profile" hidden>
@@ -675,14 +666,14 @@ article+article::before{background:var(--rule);opacity:.67}
    <button class="prefRow" data-go="feed" data-symbol="sliders">피드 추천<span id="mixHint" class="value"></span></button>
   </div>
   <div class="prefGroup">
-   <h3>라이츠</h3>
+   <h3>lights</h3>
    <button class="prefRow" data-go="install" id="installRow" data-symbol="addHome">홈 화면에 추가</button>
-   <button class="prefRow" data-action="share" data-symbol="send">라이츠 공유</button>
-   <button class="prefRow" data-go="info" data-symbol="info">라이츠 소개와 자료 출처</button>
+   <button class="prefRow" data-action="share" data-symbol="send">lights 공유</button>
+   <button class="prefRow" data-go="info" data-symbol="info">lights 소개와 자료 출처</button>
    <button class="prefRow" data-go="policies" data-symbol="shield">개인정보와 이용 조건</button>
    <a class="prefRow" data-symbol="message" href="https://missionalbible.org/contact" target="_blank" rel="noopener noreferrer">의견 보내기</a>
   </div>
-  <p class="version" data-version></p>
+  <p class="version"><span class="powered">powered by 미셔널신학연구소</span><br><span data-version></span></p>
  </div>
  <div class="pane" data-page="users" data-title="사용자 관리" hidden>
   <label for="reader" class="prefLabel">현재 사용자</label>
@@ -706,7 +697,7 @@ article+article::before{background:var(--rule);opacity:.67}
   <p>현재 사용자의 이름, 팔로우, 좋아요, 읽기 기록과 설정을 파일 하나에 저장합니다. 다른 사람이 열어 볼 수 없는 곳에 보관하세요.</p>
   <button id="exportFile">백업 파일 저장</button>
   <h3>다른 기기에서 이어 읽기</h3>
-  <p>라이츠에서 저장한 JSON 파일을 선택하세요. 기존 기록은 그대로 두고 새 사용자로 추가합니다.</p>
+  <p>lights에서 저장한 JSON 파일을 선택하세요. 기존 기록은 그대로 두고 새 사용자로 추가합니다.</p>
   <button id="chooseFile">백업 파일 가져오기</button><input type="file" id="archive" accept=".json,application/json" hidden>
   <p>백업과 복원은 브라우저 안에서 이루어집니다. 기기 간 자동 동기화는 지원하지 않습니다.</p>
  </div>
@@ -730,29 +721,30 @@ article+article::before{background:var(--rule);opacity:.67}
   <p>지금까지 누른 좋아요와 읽기 기록을 앞으로의 추천에서 제외합니다. 내 기록과 팔로우는 그대로 유지됩니다.</p>
  </div>
  <div class="pane prose" data-page="install" data-title="홈 화면에 추가" hidden>
-  <p>홈 화면에서 라이츠 아이콘을 누르면 바로 피드가 열립니다.</p>
+  <p>홈 화면에서 lights 아이콘을 누르면 바로 피드가 열립니다.</p>
   <button class="prefLink" id="installNow" hidden>이 기기에 설치</button>
   <h3>iPhone과 iPad</h3><p>Safari에서 공유 버튼을 누르고 ‘홈 화면에 추가’를 선택하세요. ‘웹 앱으로 열기’가 보이면 켜고 ‘추가’를 누르세요.</p>
   <h3>안드로이드</h3><p>Chrome에서 더보기 메뉴를 열고 ‘홈 화면에 추가’를 누른 뒤 ‘설치’ 또는 ‘바로가기 만들기’를 선택하세요.</p>
   <p>홈 화면에서 기존 기록이 보이지 않으면 원래 쓰던 브라우저에서 기록을 백업한 뒤 가져오세요.</p>
   <button class="prefRow" data-go="files" data-symbol="files">백업 및 복원</button>
  </div>
- <div class="pane" data-page="share" data-title="라이츠 공유" hidden>
+ <div class="pane" data-page="share" data-title="lights 공유" hidden>
   <p>아래 주소를 복사해 보내세요.</p>
-  <input readonly id="siteAddress" aria-label="라이츠 주소">
+  <input readonly id="siteAddress" aria-label="lights 주소">
   <button class="prefLink" data-action="copy">주소 복사</button>
  </div>
- <div class="pane" data-page="info" data-title="라이츠 소개" hidden>
+ <div class="pane" data-page="info" data-title="lights 소개" hidden>
   <div class="aboutLogo" aria-label="lights"></div>
+  <small class="powered">powered by 미셔널신학연구소</small>
   <p class="motto"><span>주님의 말씀은</span> <span>내 발에 등불이요</span><br><span>내 길에 빛입니다.</span></p>
   <small>시편 119:105</small>
-  <p>라이츠는 성경의 한 구절에서 시작해 여러 시대의 그리스도인들이 남긴 편지와 설교, 신앙고백을 이어 읽는 공간입니다.</p>
+  <p>lights는 성경의 한 구절에서 시작해 여러 시대의 그리스도인들이 남긴 편지와 설교, 신앙고백을 이어 읽는 공간입니다.</p>
   <div class="prefGroup">
    <button class="prefRow" data-go="sources" data-symbol="book">수록 문헌과 번역</button>
    <button class="prefRow" data-go="rights" data-symbol="copyright">저작권과 자료별 이용 조건</button>
    <button class="prefRow" data-go="licences" data-symbol="code">오픈소스 라이선스</button>
   </div>
-  <p class="version">Missional Bible<br><span data-version></span></p>
+  <p class="version" data-version></p>
  </div>
  <div class="pane prose" data-page="sources" data-title="수록 문헌과 번역" hidden>
   <h3>성경</h3>
@@ -773,13 +765,13 @@ article+article::before{background:var(--rule);opacity:.67}
   <p>기록을 관리하려면 설정에서 ‘내 기록’ 또는 ‘사용자 관리’를 여세요.</p>
  </div>
  <div class="pane prose" data-page="privacy" data-title="개인정보 처리 안내" hidden>
-  <p class="stamp">라이츠 · 2026년 12월 19일</p>
+  <p class="stamp">lights · 2026년 12월 19일</p>
   <h3>기기에 저장하는 정보</h3>
   <p>로그인 없이 이어 읽을 수 있도록 브라우저에 이름이나 별명, 사용자 구분 번호, 설정, 팔로우, 좋아요와 새로고침 횟수를 저장합니다. 읽기 기록을 켜면 읽은 글의 번호와 시각, 읽은 시간을 반영한 점수도 저장합니다.</p>
   <p>같은 브라우저에서는 다른 사용자로 전환해 기록을 볼 수 있습니다. 이름 대신 별명을 사용할 수 있습니다.</p>
   <h3>글을 불러올 때</h3>
   <p>추천 서버는 팔로우 여부, 새로고침 횟수, 피드 설정, 중복을 줄이기 위한 글 번호를 받습니다. 맞춤 추천을 켜면 좋아요와 읽기 반응을 계정과 문헌, 주제별로 합산한 값도 받습니다. 프로필에서 검색하면 해당 계정과 검색어를 보냅니다.</p>
-  <p>서버는 요청을 처리할 때 이 정보를 사용합니다. 라이츠는 개인별 기록을 서버의 데이터베이스에 저장하지 않습니다. 사용자 이름과 백업 파일은 전송하지 않습니다.</p>
+  <p>서버는 요청을 처리할 때 이 정보를 사용합니다. lights는 개인별 기록을 서버의 데이터베이스에 저장하지 않습니다. 사용자 이름과 백업 파일은 전송하지 않습니다.</p>
   <h3>접속 기록</h3>
   <p>웹 화면은 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>에서, 글 조회와 추천은 <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>에서 제공합니다. 접속 IP 주소 등 통신 정보가 보안과 요청 횟수 제한을 위해 해외 서버에서 처리될 수 있습니다. 각 사업자의 접속 기록은 해당 사업자의 정책에 따라 보관됩니다.</p>
   <h3>기록 보관과 삭제</h3>
@@ -791,8 +783,8 @@ article+article::before{background:var(--rule);opacity:.67}
   <p>미셔널바이블 문의 양식을 이용할 때는 <a href="https://missionalbible.org/privacy">미셔널바이블 개인정보처리방침</a>이 적용됩니다.</p>
  </div>
  <div class="pane prose" data-page="terms" data-title="서비스 이용 조건" hidden>
-  <p class="stamp">라이츠 · 2026년 12월 19일</p>
-  <h3>이용 방법</h3><p>라이츠에서는 회원가입 없이 글을 읽고, 계정을 팔로우하고, 좋아요를 누른 글을 다시 볼 수 있습니다. 처음 접속하거나 새 글을 받을 때는 인터넷 연결이 필요합니다.</p>
+  <p class="stamp">lights · 2026년 12월 19일</p>
+  <h3>이용 방법</h3><p>lights에서는 회원가입 없이 글을 읽고, 계정을 팔로우하고, 좋아요를 누른 글을 다시 볼 수 있습니다. 처음 접속하거나 새 글을 받을 때는 인터넷 연결이 필요합니다.</p>
   <h3>기기와 기록</h3><p>사용자 전환은 한 브라우저에서 기록을 구분하는 기능입니다. 다른 기기나 브라우저에서 이어 읽으려면 미리 백업 파일을 저장하세요. 기기에서 지운 기록은 백업 파일이 있어야 복원할 수 있습니다.</p>
   <h3>인용과 공유</h3><p>공유 버튼으로 글의 이미지와 주소를 보낼 수 있습니다. 인용하거나 다시 게시할 때는 성경 장절이나 문헌의 출처를 밝히고 해당 자료의 이용 조건을 지켜 주세요.</p>
   <p>서비스와 자료에 관한 문의는 <a href="https://missionalbible.org/contact">미셔널바이블 문의하기</a>에서 받습니다. 미셔널바이블 웹사이트의 <a href="https://missionalbible.org/legal">이용약관</a>도 확인할 수 있습니다.</p>
@@ -1829,7 +1821,7 @@ $('#settingsButton').innerHTML=icon('gear')
 $('#prefsBack').innerHTML=icon('right')
 $('#closeJournal').innerHTML=icon('close')
 $('.aboutLogo').append($('#logo svg').cloneNode(true))
-for(const node of journal.querySelectorAll('[data-version]'))node.textContent='lights · 버전 2026.12.19'
+for(const node of journal.querySelectorAll('[data-version]'))node.textContent='버전 2026.12.19'
 for(const node of journal.querySelectorAll('[data-symbol]'))node.insertAdjacentHTML('afterbegin',icon(node.dataset.symbol))
 for(const node of journal.querySelectorAll('.prefRow'))node.insertAdjacentHTML('beforeend',icon(node.matches('a')?'external':'right').replace('<svg ','<svg class="chev" '))
 for(const a of journal.querySelectorAll('a')){a.target='_blank';a.rel='noopener noreferrer'}
@@ -1977,9 +1969,9 @@ $('#eraseData').onclick=()=>{
 const siteURL=$('link[rel=canonical]').href
 async function shareLights(btn){
  try{
-  if(navigator.share){await navigator.share({title:'lights 라이츠',url:siteURL});return}
+  if(navigator.share){await navigator.share({title:'lights',url:siteURL});return}
   await navigator.clipboard.writeText(siteURL)
-  warn('라이츠 주소를 복사했습니다.')
+  warn('lights 주소를 복사했습니다.')
  }catch(e){
   if(e.name==='AbortError')return
   $('#siteAddress').value=siteURL
@@ -2054,7 +2046,7 @@ $('#archive').onchange=async e=>{
   let name=o.name,n=1
   while(readers.some(r=>r.name===name))name=o.name.slice(0,17)+' ('+(++n)+')'
   addUser(name,backup)
- }catch{warn('기록을 가져오지 못했습니다. 라이츠 백업 파일과 저장 공간을 확인하세요.')}
+ }catch{warn('기록을 가져오지 못했습니다. lights 백업 파일과 저장 공간을 확인하세요.')}
 }
 
 function postAge(ms,now=Date.now()){
@@ -2071,7 +2063,7 @@ function postAge(ms,now=Date.now()){
 function timeDetails(ms,now){
  const kst=new Date(ms+32400000).toISOString()
  const same=dayNumber(new Date(ms))===dayNumber(new Date(now))
- return '라이츠 게시 '+kst.slice(0,10).replaceAll('-','.')+(same?' '+kst.slice(11,16)+' KST':'')
+ return 'lights 게시 '+kst.slice(0,10).replaceAll('-','.')+(same?' '+kst.slice(11,16)+' KST':'')
 }
 function published(i){
  const stamp=times[i]
@@ -2149,7 +2141,7 @@ function navigate(k,id){
   '초기 그리스도인들이 주고받은 편지와 설교, 공동체의 예배 지침과 공의회 신조를 읽습니다.',
   '종교개혁자들의 글과 여러 교회가 채택한 신앙고백, 교리문답과 총회 결정문을 읽습니다.'
  ][t],'']
- document.title=name+' | 라이츠'
+ document.title=name+' | lights'
  $('#topname').textContent=name
  $('#panorama').innerHTML=artFor(t,i)
  $('#identity').innerHTML=cover(t,i)+followBtn(k,true)
@@ -2824,7 +2816,7 @@ async function loadCardFonts(i){
    if(!faces.length)throw new Error('font')
   }
  }
- await document.fonts.load('600 36px "Lights Sans"','라이츠 © Missional Bible')
+ await document.fonts.load('600 36px "Lights Sans"','lights © Missional Bible')
  const weights=[450,600]
  await Promise.all(weights.map(async weight=>{
   const faces=await document.fonts.load(weight+' 32px "Lights Serif"','성경')
@@ -2858,7 +2850,7 @@ async function openCard(i){
   blob=pngCredits(blob,i,credit)
   cardUrl=URL.createObjectURL(blob)
   preview.src=cardUrl
-  download.download='라이츠 '+credit.replaceAll(':','장 ')+'.png'
+  download.download='lights '+credit.replaceAll(':','장 ')+'.png'
   download.href=cardUrl;download.hidden=false
   cardFile=new File([blob],download.download,{type:'image/png'})
   send.disabled=false

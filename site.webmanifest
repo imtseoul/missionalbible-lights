@@ -1,6 +1,6 @@
 {
-  "name": "lights 라이츠 | 내 길을 비추는 글",
-  "short_name": "라이츠",
+  "name": "lights",
+  "short_name": "lights",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
