@@ -282,8 +282,11 @@ section{padding-top:16px}
 section:empty{display:none}
 #empty{margin:5vh 0}
 .quote{font-size:22px;line-height:1.78}
-.quote.brief,.quote.english{text-wrap:balance}
-@media(min-width:540px){.read>.quote{text-wrap:balance}}
+.verseGroup,.verseLine{display:block}
+.verseGroup+.verseGroup{margin-top:.65em}
+.verseLine{padding-inline-start:.85em;text-indent:-.85em;white-space:normal;text-wrap:wrap}
+.paired .verseLine>span+span{display:block;width:fit-content}
+.verseLine>span{display:inline-block;max-width:100%;text-indent:0;vertical-align:top;overflow-wrap:anywhere}
 .excerpt{position:relative;text-wrap:wrap;touch-action:manipulation}
 .excerpt:has(.expand:not([hidden])){cursor:pointer}
 .excerpt .read{display:inline;position:static;width:auto}
@@ -1029,14 +1032,32 @@ function match(i){
  return discovered(i)&&(!isStudy(i)||subscribed(i))
 }
 
+function verseParts(i){
+ const plan=catalog.verseLines?.[i]
+ if(!Array.isArray(plan))return null
+ const words=data[i][2].split(' ')
+ let at=0
+ const groups=plan.map(group=>group.map(line=>line.map(count=>{
+  const start=at
+  at+=count
+  return words.slice(start,at).join(' ')
+ })))
+ return at===words.length?groups:null
+}
+function verseBody(parts,english){
+ const lines=parts.map(group=>'<span class="verseGroup">'+group.map(line=>
+  '<span class="verseLine">'+line.map(part=>'<span>'+part+'</span>').join(' ')+'</span>'
+ ).join(' ')+'</span>').join(' ')
+ return (english?'<span class="quote english" lang="en">':'<span class="quote">')+lines+'</span>'
+}
 function card(i){
  if(!ready(i))return lazyCard(i)
  let [t,pos,q]=data[i],{author,work}=source(i)
- const long=!isStudy(i)&&q.length>=215
- const brief=q.length<=100&&!q.includes('\n')
+ const parts=verseParts(i)
+ const long=!parts&&!isStudy(i)&&q.length>=215
  return `<article data-id="${i}">
 <div class="by">${postHeader(i)}</div>
-${long?`<div class="quote excerpt"><span class="read">${q}</span><button class="expand" aria-expanded="false" hidden>… 더 보기</button></div>`:`<div class="read">${isStudy(i)?studyBody(i):'<span class="quote'+(brief?' brief':'')+'">'+q+'</span>'}</div>`}
+${long?`<div class="quote excerpt"><span class="read">${q}</span><button class="expand" aria-expanded="false" hidden>… 더 보기</button></div>`:`<div class="read">${parts?verseBody(parts,t===5):isStudy(i)?studyBody(i):'<span class="quote">'+q+'</span>'}</div>`}
 <div class="actions">
 <button class="like" title="좋아요" aria-label="좋아요" aria-pressed="${likes.includes(i)}">${icon('like')}</button>
 <button class="share" title="이미지로 공유" aria-label="이미지로 공유" aria-haspopup="dialog">${icon('share')}</button>
@@ -1405,7 +1426,9 @@ function renderLog(){
     if(!body.open)return
     try{
      if(!ready(i)){excerpt.textContent='불러오는 중';await fetchItems([i])}
-     if(isStudy(i))excerpt.innerHTML=studyBody(i,false)
+     const parts=verseParts(i)
+     if(parts)excerpt.innerHTML=verseBody(parts,data[i][0]===5)
+     else if(isStudy(i))excerpt.innerHTML=studyBody(i,false)
      else excerpt.textContent=data[i][2]
     }catch{excerpt.textContent='연결을 확인하고 글을 다시 열어 주세요.'}
    }
@@ -1993,12 +2016,36 @@ function fitExcerpt(box,force=false){
   }
  }
 }
-const fitAll=root=>root.querySelectorAll('.excerpt').forEach(box=>fitExcerpt(box))
+function fitPairs(root){
+ for(const group of root.querySelectorAll('.verseGroup')){
+  if(group.closest('.english')||group.childElementCount!==2)continue
+  const block=group.parentElement
+  const complete=[...block.querySelectorAll('.verseLine')]
+  const pairable=line=>line.childElementCount===2
+  const target=complete.every(pairable)?block:group
+  const lines=target===block?complete:[...group.children]
+  if(!lines.every(pairable))continue
+  const width=group.clientWidth
+  if(!width)continue
+  const signature=width+'/'+fontPass
+  if(measured.get(target)===signature)continue
+  measured.set(target,signature)
+  target.classList.remove('paired')
+  // When a parallel clause wraps, give its counterpart the same rhythm.
+  if(lines.some(line=>line.lastElementChild.offsetTop!==line.firstElementChild.offsetTop))
+   target.classList.add('paired')
+ }
+}
+function fitAll(root){
+ root.querySelectorAll('.excerpt').forEach(box=>fitExcerpt(box))
+ fitPairs(root)
+}
 const resizeExcerpts=new ResizeObserver(entries=>entries.forEach(e=>fitAll(e.target)))
 const addedExcerpts=new MutationObserver(records=>{
  for(const r of records)for(const n of r.addedNodes){
   const box=n.querySelector?.('.excerpt')
   if(box)fitExcerpt(box)
+  if(n.querySelector?.('.verseGroup'))fitPairs(n)
  }
 })
 function expandBody(article){
@@ -2095,6 +2142,41 @@ function studyImage(ctx,t,q,ink,near,family){
  return y
 }
 
+function drawVerses(ctx,groups,family,ink){
+ const measure=(size,wrap)=>{
+  ctx.font='450 '+size+'px '+family
+  const rows=[]
+  let height=0
+  for(const group of groups){
+   if(rows.length)height+=size*.65
+   for(const parts of group){
+    let line='',indent=0
+    const add=()=>{
+     rows.push({line,indent,height})
+     height+=size*1.54
+    }
+    for(const part of parts){
+     const next=line?line+' '+part:part
+     if(ctx.measureText(next).width+indent<=896){line=next;continue}
+     if(!wrap||!line)return null
+     add()
+     indent=size*.85
+     line=part
+     if(ctx.measureText(line).width+indent>896)return null
+    }
+    add()
+   }
+  }
+  return height<=833?{rows,height}:null
+ }
+ let layout
+ for(let size=76;size>=18&&!layout;size--)layout=measure(size,size<42)
+ if(!layout)return null
+ const top=85+(850-layout.height)*.54
+ ctx.textBaseline='top';ctx.fillStyle=ink
+ for(const row of layout.rows)ctx.fillText(row.line,92+row.indent,top+row.height)
+ return top+layout.height
+}
 function drawCard(i){
  const [t,pos,q]=data[i],{author,work}=source(i)
  const credit=profileName(author)+(t===5?' (WEB)':'')+' · '+work+' '+pos
@@ -2131,9 +2213,10 @@ function drawCard(i){
   }
   return lines
  }
- let y
+ const parts=verseParts(i)
+ let y=parts?drawVerses(ctx,parts,family,ink):null
  if(t===3||t===4)y=studyImage(ctx,t,q,ink,near,family)
- else{
+ if(y===null){
  let size=76,lines=wrap(size)
  const gap=work.endsWith('교리문답』')?1.54:.6
  const height=()=>lines.reduce((n,l)=>n+size*(l?1.54:gap),0)
